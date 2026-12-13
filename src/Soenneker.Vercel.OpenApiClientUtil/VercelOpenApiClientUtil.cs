@@ -18,9 +18,10 @@ public sealed class VercelOpenApiClientUtil : IVercelOpenApiClientUtil
 
     public VercelOpenApiClientUtil(IVercelOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<VercelOpenApiClient>(async token =>
+        _client = new AsyncSingleton<VercelOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IVercelOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
