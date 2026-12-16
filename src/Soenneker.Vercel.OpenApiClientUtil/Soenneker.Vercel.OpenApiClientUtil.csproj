@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Vercel.HttpClients" Version="11.0.224" />
+        <PackageReference Include="Soenneker.Vercel.HttpClients" Version="11.0.225" />
         <PackageReference Include="Soenneker.Vercel.OpenApiClient" Version="11.0.253" />
     </ItemGroup>
 </Project>
