@@ -14,6 +14,7 @@ namespace Soenneker.Vercel.OpenApiClientUtil;
 /// <inheritdoc cref="IVercelOpenApiClientUtil" />
 public sealed class VercelOpenApiClientUtil : IVercelOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<VercelOpenApiClient> _client;
 
     public VercelOpenApiClientUtil(IVercelOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class VercelOpenApiClientUtil : IVercelOpenApiClientUtil
             var clientProvider = (IVercelOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new VercelOpenApiClient(requestAdapter);
         });
